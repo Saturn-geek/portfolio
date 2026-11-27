@@ -1,7 +1,6 @@
 // TODO: replace with your real email address before going live
 const EMAIL = 'your-email@example.com'
-// TODO: confirm this URL. GitHub usernames can't contain underscores, so "Saturn_geek" may not resolve.
-const GITHUB = 'https://github.com/Saturn_geek'
+const GITHUB = 'https://github.com/saturn-geek'
 
 export default function Contact() {
   return (
