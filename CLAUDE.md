@@ -2,7 +2,7 @@
 
 # Project: Francis Adze Danjuma – Portfolio website
 
-**Owner:** Francis Adze Danjuma (GitHub: Saturn_geek), web developer and UI/UX designer based in Nigeria.
+**Owner:** Francis Adze Danjuma (GitHub: saturn-geek), web developer and UI/UX designer based in Nigeria.
 
 **Purpose:** Show my web projects (like 1942 District) and UI/UX case studies (like a music app designed in Figma) to recruiters and freelance clients.
 
