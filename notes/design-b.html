@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Francis Adze Danjuma — design B</title>
+<style>
+  :root {
+    --bg: #0B0A09;
+    --text: #EFE8DD;
+    --muted: #a39a8e;
+    --line: #26221e;
+    --accent: #E0A458;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 var(--sans);
+  }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 56px 0 16px; }
+  .label {
+    font: 0.7rem/1.4 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  h1, h2 { margin: 0; font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
+
+  /* Mouse glow (enabled by JS on desktop only) */
+  .glow {
+    position: fixed; top: 0; left: 0; z-index: -1;
+    width: 600px; height: 600px; margin: -300px 0 0 -300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(224,164,88,0.12), transparent 60%);
+    pointer-events: none;
+    display: none;
+  }
+
+  /* Header */
+  header .wrap {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding-top: 24px; padding-bottom: 24px;
+  }
+  .name { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+  .talk { font: 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.14em; text-underline-offset: 4px; }
+  .talk:hover { color: var(--accent); }
+
+  /* Hero */
+  .hero { min-height: 88vh; min-height: 88svh; display: flex; align-items: center; }
+  .hero h1 { font-size: clamp(2.6rem, 10vw, 7.5rem); max-width: 14ch; }
+  .hero h1 span { color: var(--muted); }
+  .hero .label { margin-top: 2.5rem; }
+
+  /* Side index */
+  .index {
+    position: fixed; right: 12px; top: 50%; transform: translateY(-50%);
+    z-index: 10;
+  }
+  .index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .index a {
+    display: block; padding: 4px;
+    font: 0.75rem var(--mono); text-decoration: none; color: var(--muted);
+    transition: color 0.3s;
+  }
+  .index a[aria-current="true"] { color: var(--accent); }
+  .index a[aria-current="true"]::before { content: "— "; }
+
+  /* Chapters */
+  .chapter {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: center;
+    border-top: 1px solid var(--line);
+    padding: 80px 0;
+  }
+  .chapter .wrap { width: 100%; display: grid; gap: 32px; }
+  .num {
+    font: 800 clamp(5rem, 24vw, 14rem)/0.8 var(--sans);
+    letter-spacing: -0.06em;
+    color: transparent; -webkit-text-stroke: 1px var(--muted);
+  }
+  .chapter h2 { font-size: clamp(2.2rem, 8vw, 5rem); margin: 1rem 0 0.75rem; }
+  .hook { color: var(--muted); font-size: 1.1rem; margin: 0 0 1.5rem; max-width: 40ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .tags { list-style: none; padding: 0; margin: 0 0 1.75rem; }
+  .tags li, .badges li {
+    font: 0.7rem var(--mono); text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted);
+  }
+  .status { color: var(--accent); }
+  .status::before { content: "● "; }
+  .view {
+    font: 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.14em;
+    text-underline-offset: 6px;
+  }
+  .view:hover { color: var(--accent); }
+  .shot {
+    aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 4px;
+    display: grid; place-items: center;
+    background: #14120f;
+  }
+
+  /* Fade + slide in (only when JS is on and motion is allowed) */
+  .reveal .fade { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal .fade.in { opacity: 1; transform: none; }
+
+  /* Skills */
+  .skills { padding: 120px 0; border-top: 1px solid var(--line); }
+  .badges { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+
+  /* Footer */
+  footer { padding: 120px 0 40px; border-top: 1px solid var(--line); }
+  footer .big { font-size: clamp(3rem, 14vw, 10rem); font-weight: 800; letter-spacing: -0.04em; text-decoration: none; line-height: 1; }
+  footer .big:hover { color: var(--accent); }
+  .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 80px; }
+
+  @media (min-width: 900px) {
+    .wrap { padding: 0 96px 0 40px; }
+    .index { right: 32px; }
+    .chapter .wrap { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a class="name" href="#top">Francis Adze Danjuma</a>
+    <!-- TODO: add email address -->
+    <a class="talk" href="mailto:">Let's talk</a>
+  </div>
+</header>
+
+<nav class="index" aria-label="Chapters">
+  <ol>
+    <li><a href="#ch-01">01</a></li>
+    <li><a href="#ch-02">02</a></li>
+    <li><a href="#ch-03">03</a></li>
+  </ol>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Hello, I'm Francis. <span>I design and build web experiences.</span></h1>
+      <p class="label">Web developer and UI/UX designer, Nigeria</p>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-01" aria-labelledby="t-01">
+    <div class="wrap fade">
+      <div>
+        <div class="num" aria-hidden="true">01</div>
+        <h2 id="t-01">1942 District</h2>
+        <p class="hook">A web store where customers browse online and order through WhatsApp.</p>
+        <ul class="tags row" aria-label="Tech used">
+          <li>HTML</li><li>CSS</li><li>JS</li><li>PHP</li><li>MySQL</li>
+          <li class="status">In progress</li>
+        </ul>
+        <!-- TODO: project URL -->
+        <a class="view" href="#">View project →</a>
+      </div>
+      <div class="shot" role="img" aria-label="Image of 1942 District, coming soon"><span class="label">Image coming soon</span></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-02" aria-labelledby="t-02">
+    <div class="wrap fade">
+      <div>
+        <div class="num" aria-hidden="true">02</div>
+        <h2 id="t-02">Music App</h2>
+        <p class="hook">A mobile music player built with Flutter.</p>
+        <ul class="tags row" aria-label="Tech used">
+          <li>Flutter</li>
+          <li class="status">In progress</li>
+        </ul>
+        <!-- TODO: project URL -->
+        <a class="view" href="#">View project →</a>
+      </div>
+      <div class="shot" role="img" aria-label="Image of the Music App, coming soon"><span class="label">Image coming soon</span></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="ch-03" aria-labelledby="t-03">
+    <div class="wrap fade">
+      <div>
+        <div class="num" aria-hidden="true">03</div>
+        <h2 id="t-03">Music App UI/UX</h2>
+        <p class="hook">A case study on designing the music app in Figma, from research to final screens.</p>
+        <ul class="tags row" aria-label="Tools used">
+          <li>Figma</li><li>UI/UX</li>
+          <li class="status">In progress</li>
+        </ul>
+        <!-- TODO: case study URL -->
+        <a class="view" href="#">View project →</a>
+      </div>
+      <div class="shot" role="img" aria-label="Image of the Music App case study, coming soon"><span class="label">Image coming soon</span></div>
+    </div>
+  </section>
+
+  <section class="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title" class="label">Skills</h2>
+      <ul class="badges row">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Tailwind</li>
+        <li>Bootstrap</li><li>PHP</li><li>MySQL</li><li>Figma</li><li>UI/UX</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="label">Have a project in mind?</p>
+    <!-- TODO: add email address -->
+    <a class="big" href="mailto:">Let's talk</a>
+    <div class="foot-row">
+      <!-- TODO: confirm GitHub URL (usernames can't contain underscores) -->
+      <a class="talk" href="https://github.com/Saturn_geek">GitHub (Saturn_geek)</a>
+      <span class="label">© 2026 Francis Adze Danjuma</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Highlight the chapter crossing the middle of the screen
+  const links = document.querySelectorAll('.index a');
+  const activeObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.setAttribute('aria-current', a.hash === '#' + e.target.id));
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('.chapter').forEach(s => activeObserver.observe(s));
+
+  if (!reduceMotion) {
+    // Fade and slide chapters in on scroll
+    document.documentElement.classList.add('reveal');
+    const fadeObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); fadeObserver.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.fade').forEach(el => fadeObserver.observe(el));
+
+    // Slow mouse-following glow, desktop pointers only
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const glow = document.querySelector('.glow');
+      glow.style.display = 'block';
+      let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
+      addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+      (function follow() {
+        x += (tx - x) * 0.05;
+        y += (ty - y) * 0.05;
+        glow.style.transform = `translate(${x}px, ${y}px)`;
+        requestAnimationFrame(follow);
+      })();
+    }
+  }
+</script>
+</body>
+</html>
