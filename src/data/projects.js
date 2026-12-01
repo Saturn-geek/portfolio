@@ -8,8 +8,9 @@
 // hook      One-line description
 // tags      Tech or tools used
 // flow      Optional: steps for the featured project's diagram
-// image     Path to a screenshot in /public (e.g. "/images/1942-district.png"), or null for a placeholder
+// image     Path to a screenshot in /public (e.g. "/images/1942-district.webp"), or null to show a designed cover
 // imageAlt  Describe what the screenshot shows (required when image is set)
+// icon      Cover icon when there's no screenshot: "bag", "music", "pen" or "network"
 
 export const projects = [
   {
@@ -23,6 +24,7 @@ export const projects = [
     flow: ['Shop', 'WhatsApp order', 'PHP API', 'MySQL', 'Admin'],
     image: null,
     imageAlt: '',
+    icon: 'bag',
   },
   {
     title: 'Music App',
@@ -33,6 +35,7 @@ export const projects = [
     tags: ['Flutter'],
     image: null,
     imageAlt: '',
+    icon: 'music',
   },
   {
     title: 'Music App UI/UX',
@@ -43,6 +46,7 @@ export const projects = [
     tags: ['Figma'],
     image: null,
     imageAlt: '',
+    icon: 'pen',
   },
   {
     title: 'Yam Quality Classification',
@@ -53,5 +57,6 @@ export const projects = [
     tags: ['Python', 'MATLAB', 'Machine Learning', 'Image Processing'],
     image: null,
     imageAlt: '',
+    icon: 'network',
   },
 ]

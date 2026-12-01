@@ -1,5 +1,4 @@
-// TODO: replace with your real email address before going live
-const EMAIL = 'your-email@example.com'
+const EMAIL = 'francis.adze@live.com'
 const GITHUB = 'https://github.com/saturn-geek'
 const LINKEDIN = 'https://www.linkedin.com/in/francis-adze-danjuma/'
 
