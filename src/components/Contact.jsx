@@ -1,6 +1,7 @@
 // TODO: replace with your real email address before going live
 const EMAIL = 'your-email@example.com'
 const GITHUB = 'https://github.com/saturn-geek'
+const LINKEDIN = 'https://www.linkedin.com/in/francis-adze-danjuma/'
 
 export default function Contact() {
   return (
@@ -20,6 +21,14 @@ export default function Contact() {
             className="inline-flex min-h-11 items-center rounded-full border border-accent px-6 font-semibold text-accent"
           >
             GitHub
+          </a>
+          <a
+            href={LINKEDIN}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center rounded-full border border-accent px-6 font-semibold text-accent"
+          >
+            LinkedIn<span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
       </div>

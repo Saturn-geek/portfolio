@@ -14,7 +14,7 @@
 
 **Quality bar:** Fast, mobile-first, accessible (good contrast, keyboard friendly, alt text on images) and professional. No placeholder text in anything that goes live.
 
-**Current stage:** Built. Making small fixes and adding real content before launch.
+**Current stage:** Content complete, preparing to deploy on Vercel.
 
 ---
 

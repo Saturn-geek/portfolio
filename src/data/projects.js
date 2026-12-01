@@ -44,4 +44,14 @@ export const projects = [
     image: null,
     imageAlt: '',
   },
+  {
+    title: 'Yam Quality Classification',
+    category: 'AI / Machine Learning',
+    year: 2025,
+    status: 'Completed',
+    hook: 'A neural network in Python and MATLAB that sorts yam tubers from images as good, bad or broken.',
+    tags: ['Python', 'MATLAB', 'Machine Learning', 'Image Processing'],
+    image: null,
+    imageAlt: '',
+  },
 ]
