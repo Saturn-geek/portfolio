@@ -1,15 +1,15 @@
 const points = [
   {
     title: 'Design first',
-    text: 'I sketch and test the experience before writing a line of code.',
+    text: 'I plan every screen in Figma before writing code, so the build is faster and the result feels right.',
   },
   {
-    title: 'Build fast for slow networks',
-    text: 'Light pages that load quickly on mobile data, not just office Wi-Fi.',
+    title: 'Build for real conditions',
+    text: 'Most users are on phones and slow data, so I keep pages light, fast and easy to tap.',
   },
   {
     title: 'Keep it simple',
-    text: "Fewer moving parts, so it's easier to use and easier to maintain.",
+    text: 'Clean code, clear layouts and no extra features nobody asked for.',
   },
 ]
 
