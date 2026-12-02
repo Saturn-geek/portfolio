@@ -17,6 +17,8 @@
   html {
     background: var(--color-charcoal);
     color: var(--color-cream);
+    /* Keeps anchor targets clear of the sticky header */
+    scroll-padding-top: 5rem;
   }
 
   :focus-visible {

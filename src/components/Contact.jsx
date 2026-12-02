@@ -17,9 +17,11 @@ export default function Contact() {
           </a>
           <a
             href={GITHUB}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-11 items-center rounded-full border border-accent px-6 font-semibold text-accent"
           >
-            GitHub
+            GitHub<span className="sr-only"> (opens in a new tab)</span>
           </a>
           <a
             href={LINKEDIN}

@@ -46,7 +46,7 @@ export default function App() {
               {featured.map((project) => (
                 <FeaturedProject key={project.title} project={project} />
               ))}
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid gap-4 lg:grid-cols-3">
                 {others.map((project, i) => (
                   <ProjectCard
                     key={project.title}
